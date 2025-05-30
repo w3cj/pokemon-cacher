@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      target: prod
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - REDIS_HOST=db
+      - REDIS_PORT=6380
+      - REDIS_USERNAME=
+      - REDIS_PASSWORD=
+    command: node src/index.js
+    depends_on:
+      - db
+
+  db:
+    image: redis:7.2.4
+    ports:
+      - "6380:6379"
